@@ -1,0 +1,30 @@
+name: alumuni_connect
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: alumuni_connect
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: alumni_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - "postgres_data:/var/lib/postgresql/data"
+  backend:
+    build: ./backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgres://admin:password@db:5432/alumni_db
+    depends_on:
+      - db
+
+
+volumes:
+ postgres_data:
