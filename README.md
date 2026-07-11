@@ -129,12 +129,27 @@ NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 
 ## Development
 
-### Running Both Servers
+### Option 1: Using Docker (Backend only)
+
+Terminal 1 (Backend with Docker):
+```bash
+docker-compose up -d backend
+docker-compose logs -f backend
+```
+
+Terminal 2 (Frontend locally):
+```bash
+cd frontend
+npm run dev
+```
+
+### Option 2: Running Both Locally
 
 Terminal 1 (Backend):
 ```bash
 cd backend
-.\venv\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1  # Windows
+# source venv/bin/activate    # Linux/Mac
 python manage.py runserver
 ```
 
@@ -147,6 +162,22 @@ npm run dev
 ### Database
 
 Using **Neon PostgreSQL** cloud database. No local database setup required.
+
+### Docker Commands
+
+```bash
+# Start backend container
+docker-compose up -d backend
+
+# View logs
+docker-compose logs -f backend
+
+# Stop containers
+docker-compose down
+
+# Rebuild containers
+docker-compose up -d --build backend
+```
 
 ## License
 
