@@ -1,14 +1,19 @@
-import api from "@/lib/api";
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function Home() {
+  const router = useRouter();
 
-  const test = async () =>{
-    const msg =  await api.get('/users/')
-    console.log(msg.data)
-  }
- 
-  test()
+  useEffect(() => {
+    // Redirect to signup page when accessing base URL
+    router.push('/signup');
+  }, [router]);
+
   return (
-    <h1 className="w-full text-center">Alumni-Connect</h1>
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="text-xl">Redirecting...</div>
+    </div>
   );
 }

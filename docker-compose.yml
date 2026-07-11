@@ -1,7 +1,7 @@
 name: alumuni_connect
 services:
   db:
-    image: postgres:15-alpine
+    image: postgres:latest
     container_name: alumuni_connect
     restart: always
     shm_size: 128mb
