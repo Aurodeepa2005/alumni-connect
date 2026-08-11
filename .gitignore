@@ -1,8 +1,30 @@
 # =========================
+# ENVIRONMENT VARIABLES & SECRETS
+# =========================
+# Environment files with sensitive data
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+!.env.example
+
+# API keys and secrets
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+credentials.json
+config/secrets.yml
+
+# =========================
 # FRONTEND (Next.js / Node)
 # =========================
 # dependencies
-*/node_modules
+node_modules/
+*/node_modules/
 */.pnp
 *.pnp.*
 *.yarn/*
@@ -13,25 +35,34 @@
 
 # testing
 */coverage
+coverage/
 
 # next.js
+.next/
 */.next/
 */out/
+out/
 
 # production
 */build
+build/
+dist/
 
 # misc
 *.DS_Store
-*.pem
+.DS_Store
 
 # debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 *npm-debug.log*
 *yarn-debug.log*
 *yarn-error.log*
-.pnpm-debug.log*
 
 # vercel
+.vercel
 *.vercel
 
 # typescript
@@ -45,45 +76,157 @@ next-env.d.ts
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 
 # Virtual Environments
 .venv/
 venv/
 ENV/
 env/
+.virtualenv/
 
 # Django stuff
 *.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+*.pyc
 
-# User-uploaded files (Don't commit test images to GitHub!)
+# Django static and media files
+staticfiles/
+static_root/
 media/
+mediafiles/
+
+# Django migrations (optional - uncomment if you don't want to track migrations)
+# */migrations/*.py
+# !*/migrations/__init__.py
 
 # Pytest / Coverage
 .pytest_cache/
 htmlcov/
 .coverage
+.coverage.*
 .tox/
+*.cover
+.hypothesis/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
 
 # =========================
-# ENVIRONMENT & IDE
+# DATABASE
 # =========================
-# env files (can opt-in for committing if needed)
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-!.env.example
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
 
+# Database dumps
+*.sql
+*.dump
+
+# PostgreSQL
+*.pgdata
+
+# =========================
+# DOCKER
+# =========================
+# Docker volumes and data
+docker-compose.override.yml
+*.dockerignore
+
+# =========================
 # IDEs and Editors
+# =========================
+# VSCode
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+*.code-workspace
+
+# JetBrains IDEs (PyCharm, WebStorm, etc.)
 .idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim
 *.swp
 *.swo
+*~
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# =========================
+# OS SPECIFIC
+# =========================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# =========================
+# LOGS & TEMPORARY FILES
+# =========================
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+
+# =========================
+# MISCELLANEOUS
+# =========================
+# Backup files
+*.orig
+*.rej
+
+# Compiled source
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# Archives
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# SSL Certificates
+*.crt
+*.key
+*.cert
